@@ -7,7 +7,7 @@ import SubscriptionsWidget from "./widgets/SubscriptionsWidget.vue";
 // the AngularJS subscriptionWidget on customerDetail1: the contact's back in stock subscriptions
 registerExternalWidget({
   id: "BackInStockSubscriptions",
-  title: "Back in stock subscriptions",
+  title: "BACK_IN_STOCK.WIDGET",
   component: markRaw(SubscriptionsWidget),
   targetBlades: ["CustomerContactDetails"],
   // nothing to show for an unsaved contact, or without the permission the subscriptions blade and its search need
