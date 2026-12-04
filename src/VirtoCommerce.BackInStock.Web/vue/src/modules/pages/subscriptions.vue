@@ -50,11 +50,9 @@
         always-visible
       >
         <template #body="{ data }">
-          <div class="dash-inline">
-            <VcStatus :variant="data.isActive ? 'success' : 'info'">
-              {{ $t(data.isActive ? "BACK_IN_STOCK.LIST.ACTIVE" : "BACK_IN_STOCK.LIST.INACTIVE") }}
-            </VcStatus>
-          </div>
+          <VcStatus :variant="data.isActive ? 'success' : 'info'">
+            {{ $t(data.isActive ? "BACK_IN_STOCK.LIST.ACTIVE" : "BACK_IN_STOCK.LIST.INACTIVE") }}
+          </VcStatus>
         </template>
       </VcColumn>
     </VcDataTable>
@@ -72,8 +70,8 @@ import {
   useDataTableSort,
   useFunctions,
   useTableSearch,
-  type GlobalFilterConfig,
   type IBladeToolbar,
+  type SearchBarField,
 } from "@vc-shell/framework";
 import { VcBlade, VcColumn, VcDataTable, VcStatus } from "@vc-shell/framework/ui";
 import { computed, ref, watch } from "vue";
@@ -107,10 +105,7 @@ const pagination = useDataTablePagination({ stateKey: "BACK_IN_STOCK_SUBSCRIPTIO
 // "Active only": what the contact is still waiting for (a notified or unsubscribed one is inactive).
 // The API takes isActive, but only the active ones are worth a filter, so it is a toggle.
 const activeOnly = ref(false);
-// the search bar takes toggle fields, which vc-shell 2.13 does not yet type in GlobalFilterConfig
-const globalFilters = computed(
-  () => [{ id: "isActive", label: t("BACK_IN_STOCK.LIST.ACTIVE_ONLY"), filter: { toggle: true } }] as unknown as GlobalFilterConfig[],
-);
+const globalFilters = computed<SearchBarField[]>(() => [{ id: "isActive", label: t("BACK_IN_STOCK.LIST.ACTIVE_ONLY"), filter: { toggle: true } }]);
 
 function onFilter(event: { filters: Record<string, unknown> }) {
   activeOnly.value = event.filters.isActive === true;
